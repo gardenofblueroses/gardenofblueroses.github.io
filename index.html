@@ -175,41 +175,80 @@
         });
 
         // Build Project & Studio Cards
-        const projectsGrid = document.getElementById("projects-grid");
-        MY_PROFILE.projects.forEach((project, index) => {
-            const card = document.createElement("article");
-            card.className = "bg-white/90 rounded-xl border border-rose-200 overflow-hidden shadow-sm flex flex-col";
-            
-            const isStudio = project.type === "studio";
-            const thumbUrl = isStudio
-                ? `https://cdn2.scratch.mit.edu/get_image/gallery/${project.id}_480x360.png`
-                : `https://cdn2.scratch.mit.edu/get_image/project/${project.id}_480x360.png`;
-            const fallbackLabel = isStudio ? `Studio+${index + 1}` : `Project+${index + 1}`;
-            const fallbackUrl = `https://placehold.co/480x360/f43f5e/ffffff?text=${fallbackLabel}`;
-            const projectUrl = isStudio
-                ? `https://scratch.mit.edu/studios/${project.id}/`
-                : `https://scratch.mit.edu/projects/${project.id}/`;
+const projectsGrid = document.getElementById("projects-grid");
+const turbowarpEmbed = document.getElementById("turbowarp-embed");
+const playerTitle = document.getElementById("player-title");
 
-            card.innerHTML = `
-                <img src="${thumbUrl}" 
-                     onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                     alt="${project.title} Thumbnail" 
-                     class="w-full h-44 object-cover border-b border-rose-100">
-                <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900">${project.title}</h3>
-                        <p class="text-slate-600 text-sm mt-2">${project.description}</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-rose-100">
-                        <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" 
-                           class="inline-block text-sm font-semibold text-rose-600 hover:text-rose-700">
-                            ${project.buttonText || "Play on Scratch"} &rarr;
-                        </a>
-                    </div>
-                </div>
-            `;
-            projectsGrid.appendChild(card);
-        });
+// Load the first playable project into the TurboWarp embed automatically
+const firstProject = MY_PROFILE.projects.find(p => p.type !== "studio");
+if (firstProject) {
+  turbowarpEmbed.src = `https://turbowarp.org/${firstProject.id}/embed`;
+  playerTitle.textContent = firstProject.title;
+}
+
+MY_PROFILE.projects.forEach((project, index) => {
+  const card = document.createElement("article");
+  card.className = "bg-white/90 rounded-xl border border-rose-200 overflow-hidden shadow-sm flex flex-col";
+
+  const isStudio = project.type === "studio";
+  const thumbUrl = isStudio
+    ? `https://cdn2.scratch.mit.edu/get_image/gallery/${project.id}_480x360.png`
+    : `https://cdn2.scratch.mit.edu/get_image/project/${project.id}_480x360.png`;
+
+  const fallbackLabel = isStudio ? `Studio+${index + 1}` : `Project+${index + 1}`;
+  const fallbackUrl = `https://placehold.co/480x360/f43f5e/ffffff?text=${fallbackLabel}`;
+  const projectUrl = isStudio
+    ? `https://scratch.mit.edu/studios/${project.id}/`
+    : `https://scratch.mit.edu/projects/${project.id}/`;
+
+  card.innerHTML = `
+    <img src="${thumbUrl}" onerror="this.onerror=null; this.src='${fallbackUrl}';" alt="${project.title} Thumbnail" class="w-full h-44 object-cover border-b border-rose-100">
+    <div class="p-5 flex-1 flex flex-col justify-between">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900">${project.title}</h3>
+        <p class="text-slate-600 text-sm mt-2">${project.description}</p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-rose-100 flex flex-wrap items-center justify-between gap-2">
+        <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-rose-600 hover:text-rose-700">
+          ${project.buttonText || "Play on Scratch"} &rarr;
+        </a>
+        <div class="flex items-center gap-2">
+          ${!isStudio ? `
+            <button type="button" class="play-tw-btn text-xs font-semibold px-2.5 py-1.5 rounded-md bg-rose-500 hover:bg-rose-600 text-white transition">
+              Play Here
+            </button>
+          ` : ""}
+          <button type="button" class="copy-id-btn text-xs font-semibold px-2.5 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            Copy ID
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Wire up the "Copy ID" button
+  const copyBtn = card.querySelector(".copy-id-btn");
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(project.id);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => {
+      copyBtn.textContent = "Copy ID";
+    }, 1500);
+  });
+
+  // Wire up the "Play Here" button (loads project in the side TurboWarp embed)
+  const playTwBtn = card.querySelector(".play-tw-btn");
+  if (playTwBtn) {
+    playTwBtn.addEventListener("click", () => {
+      turbowarpEmbed.src = `https://turbowarp.org/${project.id}/embed`;
+      playerTitle.textContent = project.title;
+      // Smoothly scroll to the player on smaller screens
+      turbowarpEmbed.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  projectsGrid.appendChild(card);
+});
     </script>
 
 </body>
