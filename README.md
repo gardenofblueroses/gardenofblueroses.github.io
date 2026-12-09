@@ -16,4 +16,4 @@ The site includes:
 - Copy-ID buttons for Scratch project and Studio IDs
 - A responsive two-column layout on larger screens
 
-The featured projects include **Nanmix**, **COOKIES THAT GET CLICKED**, and a placeholder for a future game. The README is a lightweight overview of the site; the complete implementation and customizable profile settings are in [`index.html`](index.html).
+The featured projects include **Nanmix**, **COOKIES THAT GET CLICKED**, and a placeholder for a future game. The README is a lightweight overview of the site; the complete implementation is in [`index.html`](index.html).
