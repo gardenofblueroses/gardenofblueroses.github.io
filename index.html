@@ -65,8 +65,8 @@
         };
     </script>
 
-    <!-- Main Container: Keeps everything centered and readable on phones and computers -->
-    <div class="max-w-3xl mx-auto px-6 py-12">
+    <!-- Main Container: Widened to max-w-6xl to fit the side-by-side TurboWarp player -->
+    <div class="max-w-6xl mx-auto px-6 py-12">
 
         <!-- HEADER SECTION -->
         <header class="border-b border-rose-200 pb-8 mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -97,15 +97,47 @@
             </div>
         </section>
 
-        <!-- SCRATCH PROJECTS SECTION -->
-        <section id="projects" class="mb-12">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-bold text-slate-900">My Scratch Projects</h2>
-                <a id="all-projects-link" href="#" target="_blank" rel="noopener noreferrer" 
-                   class="text-sm font-semibold text-rose-600 hover:text-rose-700 hover:underline">
-                    See all on Scratch &rarr;
-                </a>
-            </div>
+        <!-- SCRATCH PROJECTS & TURBOWARP PLAYER SECTION -->
+<section id="projects" class="mb-12">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-slate-900">My Scratch Projects</h2>
+    <a id="all-projects-link" href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-rose-600 hover:text-rose-700 hover:underline">
+      See all on Scratch &rarr;
+    </a>
+  </div>
+
+  <!-- Two-Column Layout: Projects on Left, TurboWarp Embed on Right -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Side: Grid of Project Cards -->
+    <div id="projects-grid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+
+    <!-- Right Side: Sticky TurboWarp Player -->
+    <aside class="lg:col-span-5 lg:sticky lg:top-6 bg-white/90 rounded-xl border border-rose-200 p-4 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="player-title" class="font-bold text-slate-900 truncate">TurboWarp Player</h3>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-700">TurboWarp</span>
+      </div>
+      
+      <!-- 4:3 Aspect Ratio Wrapper for Scratch/TurboWarp -->
+      <div class="relative w-full aspect-[4/3] bg-slate-900 rounded-lg overflow-hidden border border-rose-100">
+        <iframe 
+          id="turbowarp-embed" 
+          src="https://turbowarp.org/1396076583/embed" 
+          allowtransparency="true" 
+          frameborder="0" 
+          scrolling="no" 
+          allowfullscreen
+          class="w-full h-full">
+        </iframe>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">
+        Click <strong>Play Here</strong> on any project card to load it in the player, or copy its ID to paste into TurboWarp.
+      </p>
+    </aside>
+
+  </div>
+</section>
 
             <!-- Grid of Project Cards (Automatically built from MY_PROFILE.projects) -->
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
